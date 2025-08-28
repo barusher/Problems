@@ -5,9 +5,14 @@ import java.util.*;
 
 public class Problem3 {
     public static void main(String[] args) throws IOException {
-        Scanner scanner = new Scanner(System.in);
-//      String typePath = scanner.nextLine(); // Если нужно через ввод - отткоменитить эту строку
-        String path = "src/nums";
+        if (args.length < 1) {
+            System.out.println("Для запуска программы используйте команды: " +
+                    "cd src" +
+                    "javac Problem3.java" + "java Problem3 nums.txt");
+            return;
+        }
+
+        String path = args[0];
         stepsCount(readNums(path));
     }
 
@@ -19,8 +24,8 @@ public class Problem3 {
         Arrays.sort(nums);
         int mid;
         if(nums.length % 2 == 0) {
-            mid = nums[nums.length / 2];
-        } else mid = nums[nums.length / 2 + 1];
+            mid = nums[nums.length / 2 - 1];
+        } else mid = nums[nums.length / 2];
         int steps = 0;
         for (int i = 0; i < nums.length; i++) {
             if(nums[i] < mid){

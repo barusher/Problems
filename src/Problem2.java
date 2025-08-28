@@ -3,11 +3,15 @@ import java.util.*;
 
 public class Problem2 {
     public static void main(String[] args) {
-//        String ellipseFile = scanner.nextLine().trim(); // Если нужно через ввод - отткоменитить эту строку
-//        String pointsFile = scanner.nextLine().trim(); // Если нужно через ввод - отткоменитить эту строку
-        try (Scanner scanner = new Scanner(System.in)) {
-            String ellipseFile = "src/text";
-            String pointsFile = "src/dots";
+        if (args.length < 2) {
+            System.out.println("Для запуска программы используйте команды: " +
+                    "cd src" +
+                    "javac Problem2.java" + "java Problem2 text.txt dots.txt");
+            return;
+        }
+        String ellipseFile = args[0];
+        String pointsFile = args[1];
+        try  {
             double[] ellipse = readEllipse(ellipseFile);
             double midX = ellipse[0];
             double midY = ellipse[1];
